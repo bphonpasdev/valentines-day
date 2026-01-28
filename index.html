@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffeef7 0%, #ffd6e8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated hearts background */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            width: 20px;
+            height: 32px;
+            position: absolute;
+            left: 20px;
+            top: 0;
+            background: #ff6b9d;
+            border-radius: 20px 20px 0 0;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            max-width: 600px;
+        }
+
+        .bear-container {
+            margin-bottom: 30px;
+        }
+
+        .bear {
+            margin-bottom: 20px;
+        }
+
+        .bear img {
+            max-width: 300px;
+            height: auto;
+            border-radius: 20px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #8b1538;
+            margin-bottom: 40px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            min-width: 120px;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            color: white;
+            min-width: 120px;
+        }
+
+        #noBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+        }
+
+        .success-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .success-container.show {
+            display: flex;
+        }
+
+        .success-message {
+            font-size: 2.5em;
+            color: #8b1538;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .success-gif {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .no-message {
+            font-size: 2em;
+            color: #8b1538;
+            margin-bottom: 20px;
+            min-height: 60px;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2), 0 0 10px rgba(139, 21, 56, 0.3);
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated hearts background -->
+    <div class="heart" style="left: 10%; top: 20%; animation-delay: 0s;"></div>
+    <div class="heart" style="left: 20%; top: 60%; animation-delay: 2s;"></div>
+    <div class="heart" style="left: 80%; top: 30%; animation-delay: 4s;"></div>
+    <div class="heart" style="left: 70%; top: 70%; animation-delay: 6s;"></div>
+    <div class="heart" style="left: 50%; top: 10%; animation-delay: 8s;"></div>
+    <div class="heart" style="left: 30%; top: 80%; animation-delay: 10s;"></div>
+    <div class="heart" style="left: 90%; top: 50%; animation-delay: 12s;"></div>
+
+    <div class="container">
+        <div id="mainContent">
+            <div class="bear-container">
+                <div class="bear">
+                    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMzQyeW5zNnllNHBvM3lnMjh0aGk2OWMxZmFoeHpjcWpsM2JqOXU0cyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/1JmGiBtqTuehfYxuy9/giphy.gif" alt="Cute cat GIF">
+                </div>
+            </div>
+            <h1>Will you be my Valentine?</h1>
+            <div class="no-message" id="noMessage"></div>
+            <div class="buttons-container">
+                <button id="yesBtn">Yes</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div class="success-container" id="successContainer">
+            <div class="success-message">Okay YAY! See you on Feb 3rd 2026 🎉</div>
+            <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMG1reTM1ZHVncDhyMms4czF4M2JqYnVoMWwwdXU4ZGRsaWZjeGNoeSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/rT7WPCciy8oETxLmUV/giphy.gif" 
+                 alt="Celebration GIF" 
+                 class="success-gif">
+        </div>
+    </div>
+
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainContent = document.getElementById('mainContent');
+        const successContainer = document.getElementById('successContainer');
+        const noMessage = document.getElementById('noMessage');
+        
+        let noClickCount = 0;
+        let yesSize = 1;
+        let noSize = 1;
+        
+        const noMessages = [
+            "Are you sure?",
+            "Please please?",
+            "You might regret this...",
+            "Really? 😢",
+            "Come on, give it another thought!",
+            "Pretty please?",
+            "I'll be so sad...",
+            "Last chance!",
+            "Are you absolutely sure?",
+            "Please reconsider!",
+            "I'll make it worth your while!",
+            "One more time?",
+            "Pretty pretty please?",
+            "You're breaking my heart 💔",
+            "Final final chance!"
+        ];
+
+        yesBtn.addEventListener('click', function() {
+            mainContent.classList.add('hidden');
+            successContainer.classList.add('show');
+        });
+
+        noBtn.addEventListener('click', function() {
+            noClickCount++;
+            
+            // Show message
+            if (noClickCount <= noMessages.length) {
+                noMessage.textContent = noMessages[noClickCount - 1];
+            } else {
+                noMessage.textContent = "Please say yes! 🥺";
+            }
+            
+            // Increase Yes button size
+            yesSize += 0.15;
+            yesBtn.style.transform = `scale(${yesSize})`;
+            yesBtn.style.fontSize = `${1.2 + (noClickCount * 0.1)}em`;
+            yesBtn.style.padding = `${15 + (noClickCount * 2)}px ${40 + (noClickCount * 5)}px`;
+            
+            // Decrease No button size
+            noSize = Math.max(0.3, noSize - 0.1);
+            noBtn.style.transform = `scale(${noSize})`;
+            noBtn.style.fontSize = `${Math.max(0.5, 1.2 - (noClickCount * 0.05))}em`;
+            noBtn.style.padding = `${Math.max(5, 15 - (noClickCount * 1))}px ${Math.max(10, 40 - (noClickCount * 2))}px`;
+            
+            // Make No button harder to click
+            if (noSize < 0.5) {
+                const randomX = Math.random() * 200 - 100;
+                const randomY = Math.random() * 200 - 100;
+                noBtn.style.position = 'relative';
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+            }
+        });
+
+        // Add some extra hearts animation
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 15 + 's';
+            document.body.appendChild(heart);
+        }
+
+        // Create more hearts
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createFloatingHeart, i * 500);
+        }
+    </script>
+</body>
+</html>
